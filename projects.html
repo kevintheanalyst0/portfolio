@@ -1,0 +1,137 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Projects — Kevin Castillo</title>
+	<meta name="description" content="Case studies in Business Intelligence, automation and data engineering by Kevin Castillo — Power BI, Python and SQL solutions built for real operations." />
+
+	<meta property="og:type" content="website" />
+	<meta property="og:title" content="Projects — Kevin Castillo" />
+	<meta property="og:description" content="Case studies in Business Intelligence, automation and data engineering." />
+
+	<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+	<link rel="stylesheet" href="assets/css/transitions.css" />
+	<link rel="stylesheet" href="assets/css/projects.css" />
+</head>
+<body>
+
+<div class="veil" id="veil"></div>
+
+<div class="wrap page-in">
+
+	<header class="pg-head">
+		<a class="back" href="index.html">
+			<span class="backbtn" aria-hidden="true">
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M11 18l-6-6 6-6"/></svg>
+			</span>
+			Back to Home
+		</a>
+	</header>
+
+	<div class="pg-title">
+		<h1>Projects</h1>
+		<p>Case studies in Business Intelligence, automation and data engineering — real problems solved with Power BI, Python and SQL.</p>
+	</div>
+
+	<div class="pg-grid">
+
+		<a class="pcard" href="factory-costs-details.html">
+			<div class="pcard-img">
+				<img src="images/factory-costs-cover.webp" alt="Factory Costs dashboard overview" loading="lazy" decoding="async" />
+			</div>
+			<div class="pcard-body">
+				<h2>Factory Costs Audi México</h2>
+				<p>A single interactive Power BI solution that consolidates every logistics-related manufacturing cost at the Audi México plant — 30+ integrated tables across 50+ pages.</p>
+				<div class="pcard-meta">
+					<span>2023 · Power BI · Case Study</span>
+					<span class="pcard-go" aria-hidden="true">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+					</span>
+				</div>
+			</div>
+		</a>
+
+		<a class="pcard" href="jobmatch.html">
+			<div class="pcard-img">
+				<img src="images/jobmatch-cover.webp" alt="JobMatch Engine dashboard overview" loading="lazy" decoding="async" />
+			</div>
+			<div class="pcard-body">
+				<h2>JobMatch Engine</h2>
+				<p>An end-to-end job-intelligence platform: collects vacancies from four portals, scores them with a rules engine and Google Gemini, and ranks the best-matching remote roles in Streamlit.</p>
+				<div class="pcard-meta">
+					<span>2025 · Python · Case Study</span>
+					<span class="pcard-go" aria-hidden="true">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+					</span>
+				</div>
+			</div>
+		</a>
+
+		<a class="pcard" href="tableau.html">
+			<div class="pcard-img">
+				<img src="images/HR_Summary.webp" alt="HR Dashboard overview in Tableau" loading="lazy" decoding="async" />
+			</div>
+			<div class="pcard-body">
+				<h2>HR Dashboard</h2>
+				<p>A two-view Tableau dashboard over 8,950 synthetic rows: hiring vs. terminations, headcount, demographics and row-level employee records.</p>
+				<div class="pcard-meta">
+					<span>2024 · Tableau · Case Study</span>
+					<span class="pcard-go" aria-hidden="true">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+					</span>
+				</div>
+			</div>
+		</a>
+
+		<a class="pcard" href="weather.html">
+			<div class="pcard-img">
+				<img src="images/weather-dashboard.webp" alt="Live Weather dashboard overview" loading="lazy" decoding="async" />
+			</div>
+			<div class="pcard-body">
+				<h2>LIVE Weather Dashboard</h2>
+				<p>A Power BI report pulling live data from WeatherAPI: current conditions, a seven-day forecast, air quality and rain probability for six Mexican cities.</p>
+				<div class="pcard-meta">
+					<span>2024 · Power BI · Case Study</span>
+					<span class="pcard-go" aria-hidden="true">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+					</span>
+				</div>
+			</div>
+		</a>
+
+		<a class="pcard" href="sql.html">
+			<div class="pcard-img">
+				<div class="code-thumb" aria-hidden="true">
+					<div class="dots"><i></i><i></i><i></i></div>
+					<div><span class="kw">SELECT</span></div>
+					<div>&nbsp;&nbsp;e.<span class="id">emp_id</span>,</div>
+					<div>&nbsp;&nbsp;e.<span class="id">emp_name</span>,</div>
+					<div>&nbsp;&nbsp;d.<span class="id">dept_name</span></div>
+					<div><span class="kw">FROM</span> <span class="tb">employees</span> e</div>
+					<div><span class="kw">INNER JOIN</span> <span class="tb">departments</span> d</div>
+					<div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">ON</span> e.dept_id <span class="pn">=</span> d.dept_id;</div>
+				</div>
+			</div>
+			<div class="pcard-body">
+				<h2>SQL Skills Showcase</h2>
+				<p>Turning an unstructured Disneyland reviews dataset into a clean relational schema with pure SQL, plus INNER, LEFT and FULL JOIN demos.</p>
+				<div class="pcard-meta">
+					<span>2024 · SQL · Case Study</span>
+					<span class="pcard-go" aria-hidden="true">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+					</span>
+				</div>
+			</div>
+		</a>
+
+	</div>
+
+</div>
+
+	<script src="assets/js/transitions.js" defer></script>
+</body>
+</html>

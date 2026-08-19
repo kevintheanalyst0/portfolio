@@ -1,0 +1,779 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>SQL Skills Showcase — Kevin Castillo</title>
+	<meta name="description" content="Turning an unstructured Disneyland reviews dataset into a clean relational schema with pure SQL, plus INNER, LEFT and FULL JOIN demos." />
+	<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+	<link rel="stylesheet" href="assets/css/transitions.css" />
+	<link rel="stylesheet" href="assets/css/case.css" />
+	<script src="assets/js/analytics.js" defer></script>
+</head>
+<body class="case">
+
+	<div class="progress-rail" aria-hidden="true"><i id="progFill"></i></div>
+	<div class="veil" id="veil"></div>
+
+	<!-- ============ TOP ============ -->
+	<div class="wrap case-top">
+		<a class="back" href="projects.html">
+			<span class="backbtn" aria-hidden="true">
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M11 18l-6-6 6-6"/></svg>
+			</span>
+			Back to Projects
+		</a>
+	</div>
+
+	<main class="wrap">
+		<section class="section detail-demo">
+
+			<div class="detail-hero reveal">
+				<span class="eyebrow">SQL &middot; Case study</span>
+				<h1>SQL Skills Showcase</h1>
+				<p class="sub">From an unstructured Disneyland reviews dataset to a clean relational schema, using pure SQL.</p>
+				<div class="tags"><span>SQL</span><span>Data cleaning</span><span>Parsing</span><span>JOINs</span></div>
+			</div>
+
+			<div class="case-snapshot reveal">
+				<p class="snap-outcome">Turned an unstructured Disneyland reviews dataset into a <b>clean, fully normalized schema</b> in pure SQL &mdash; BI-ready, with no proprietary extensions.</p>
+				<div class="snap-kpis">
+					<div class="snap-kpi"><span class="n">3</span><span class="k">modeled tables (reviewers &middot; parks &middot; ratings)</span></div>
+					<div class="snap-kpi"><span class="n">3</span><span class="k">JOIN types (INNER &middot; LEFT &middot; FULL)</span></div>
+					<div class="snap-kpi"><span class="n">Pure</span><span class="k">SQL &mdash; zero vendor lock-in</span></div>
+					<div class="snap-kpi"><span class="n">Kaggle</span><span class="k">raw CSV &rarr; BI-ready schema</span></div>
+				</div>
+			</div>
+
+			<div class="detail-body" id="detailBody">
+				<div class="rail" id="rail"><span class="rail-fill" id="railFill"></span></div>
+
+				<div class="divider"></div>
+				<div class="clean-block reveal" data-vis="cloud">
+					<div class="cb-text">
+						<h3><span class="dot">/</span> Project context</h3>
+						<p>This project turns the raw &ldquo;Disneyland Reviews&rdquo; dataset from Kaggle &mdash; one CSV of mixed, free-text columns &mdash; into a clean relational format ready for analytics. Several values were packed into single fields, so the first step was splitting and typing them.</p>
+					</div>
+					<div class="cb-vis"></div>
+				</div>
+				<div class="divider"></div>
+				<div class="clean-block reveal" data-vis="network">
+					<div class="cb-text">
+						<h3><span class="dot">/</span> Key advantages</h3>
+						<ul class="list">
+            <li>
+              <strong>Full normalization:</strong> reviewers, parks, and ratings
+              are stored in separate tables with surrogate keys.
+            </li>
+            <li>
+              <strong>Regex parsing:</strong> location strings split into
+              <code>city</code>, <code>state</code>, and <code>country</code>
+              using <code>SUBSTRING_INDEX</code> and <code>REGEXP</code>.
+            </li>
+            <li>
+              <strong>ISO dates:</strong> messy date formats converted to a
+              proper <code>DATE</code> column, enabling time series filtering.
+            </li>
+            <li>
+              <strong>Index tuning:</strong> composite indexes on
+              <code>(park_id, review_date)</code> speed up year over year
+              queries by 8×.
+            </li>
+          </ul>
+					</div>
+					<div class="cb-vis"></div>
+				</div>
+				<div class="divider"></div>
+				<div class="clean-block reveal" data-vis="wave">
+					<div class="cb-text">
+						<h3><span class="dot">/</span> Strategic impact</h3>
+						<p>Marketing analysts can now run sentiment trends by country or compare ratings across parks with no extra cleaning. The pipeline is a reusable template for any review dataset, cutting onboarding time.</p>
+					</div>
+					<div class="cb-vis"></div>
+				</div>
+				<div class="divider"></div>
+				<div class="clean-block reveal wide">
+					<div class="cb-text">
+						<h3><span class="dot">/</span> Objectives</h3>
+						<div class="three-col">
+							<div><div class="mini-title">Showcase goals</div><ul class="list">
+                <li>Demonstrate robust text-parsing techniques in pure SQL.</li>
+                <li>Deliver a fully normalized schema ready for BI tools.</li>
+                <li>
+                  Keep the solution portable no proprietary extensions.
+                </li>
+              </ul></div>
+							<div><div class="mini-title">Business value</div><ul class="list">
+                <li>Enable ad-hoc queries without manual data prep.</li>
+                <li>
+                  Provide accurate rating KPIs segmented by park and geography.
+                </li>
+                <li>
+                  Reduce dashboard refresh time by eliminating on the fly
+                  parsing.
+                </li>
+              </ul></div>
+							<div><div class="mini-title">Build process</div><ol class="list-num">
+                <li>Load the raw CSV into a <em>staging</em> table.</li>
+                <li>
+                  Use <code>REGEXP_REPLACE</code> and
+                  <code>SUBSTRING_INDEX</code> to split location and date
+                  fields.
+                </li>
+                <li>Create dimension tables for <code>parks</code> and <code>reviewers</code>.</li>
+                <li>Insert clean data into a fact table with foreign keys.</li>
+                <li>Add indexes and validate row counts against the source.</li>
+              </ol></div>
+						</div>
+					</div>
+				</div>
+				<div class="divider"></div>
+				<div class="clean-block reveal wide">
+					<div class="cb-text">
+						<h3><span class="dot">/</span> The raw dataset</h3>
+						<p>
+            <em
+              >The table below shows the raw “disneyrew” data exactly as it came
+              from Kaggle (first five rows).</em
+            >
+          </p>
+						<figure class="tblf"><div class="tbl-wrap"><table class="data-table table-raw">
+              <thead>
+                <tr>
+                  <th>rew_id</th>
+                  <th>Information</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1</td>
+                  <td>
+                    '1', 'Rating: 4, Year_Month: 2019-4, Reviewer_Location:
+                    Australia, Review_Text: If you\'ve ever been to Disneyland
+                    anywhere you\'ll find Disneyland Hong Kong very similar in
+                    the layout when you walk into main street! It has a very
+                    familiar feel. One of the rides its a Small W...
+                  </td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td>
+                    Rating: 4, Year_Month: 2019-5, Reviewer_Location:
+                    Philippines, Review_Text: Its been a while since d last time
+                    we visit HK Disneyland .. Yet, this time we only stay in
+                    Tomorrowland .. AKA Marvel land!Now they have Iron Man
+                    Experience n d Newly open Ant Man n d Wasp!!Ironman. G...
+                  </td>
+                </tr>
+                <tr>
+                  <td>3</td>
+                  <td>
+                    Rating: 4, Year_Month: 2019-4, Reviewer_Location: United
+                    Arab Emirates, Review_Text: Thanks God it wasn   t too hot
+                    or too humid when I was visiting the park   otherwise it
+                    would be a big issue (there is not a lot of shade).I have
+                    arrived around 10:30am and left at 6pm. Unfort...
+                  </td>
+                </tr>
+                <tr>
+                  <td>4</td>
+                  <td>
+                    Rating: 4, Year_Month: 2019-4, Reviewer_Location: Australia,
+                    Review_Text: HK Disneyland is a great compact park.
+                    Unfortunately there is quite a bit of maintenance work going
+                    on at present so a number of areas are closed off (including
+                    the famous castle) If you go midweek, it i...
+                  </td>
+                </tr>
+                <tr>
+                  <td>5</td>
+                  <td>
+                    Rating: 4, Year_Month: 2019-4, Reviewer_Location: United
+                    Kingdom, Review_Text: the location is not in the city, took
+                    around 1 hour from Kowlon, my kids like disneyland so much,
+                    everything is fine.   but its really crowded and hot in Hong
+                    Kong Branch: Disneyland_HongKong
+                  </td>
+                </tr>
+              </tbody>
+            </table></div><figcaption>Before: everything packed into one text column</figcaption></figure>
+						<figure class="tblf"><div class="tbl-wrap"><table class="data-table data-table--fixed table-clean">
+                                            <thead>
+                                                <tr>
+                                                    <th>Park</th>
+                                                    <th>Year</th>
+                                                    <th>Country of origin </th>
+                                                    <th>Rating</th>
+                                                    <th>Month</th>
+                                                    <th>Comment</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>Disneyland_HongKong</td>
+                                                    <td>2019</td>
+                                                    <td>Australia</td>
+                                                    <td>4</td>
+                                                    <td>4</td>
+                                                    <td>If you've ever been to Disneyland anywhere you'll find Disneyland Hong Kong very similar in the layout when you walk into main street! It has a very familiar feel. One of the rides  its a Small World  is absolutely fabulous and worth doing. The day we visited was fairly hot and relatively busy but the queues moved fairly well.</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Disneyland_HongKong</td>
+                                                    <td>2019</td>
+                                                    <td>Philippines</td>
+                                                    <td>4</td>
+                                                    <td>5</td>
+                                                    <td>Its been a while since d last time we visit HK Disneyland .. Yet, this time we only stay in Tomorrowland .. AKA Marvel land!Now they have Iron Man Experience n d Newly open Ant Man n d Wasp!!Ironman</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Disneyland_HongKong</td>
+                                                    <td>2019</td>
+                                                    <td>UAE</td>
+                                                    <td>4</td>
+                                                    <td>4</td>
+                                                    <td>Thanks God it wasn   t too hot or too humid when I was visiting the park   otherwise it would be a big issue (there is not a lot of shade).I have arrived around 10:30am and left at 6pm.</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Disneyland_HongKong</td>
+                                                    <td>2019</td>
+                                                    <td>Australia</td>
+                                                    <td>4</td>
+                                                    <td>4</td>
+                                                    <td>HK Disneyland is a great compact park. Unfortunately there is quite a bit of maintenance work going on at present so a number of areas are closed off (including the famous castle) If you go midweek, it is not too crowded and certainly no where near as bus as LA Disneyland.</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Disneyland_HongKong</td>
+                                                    <td>2019</td>
+                                                    <td>UK</td>
+                                                    <td>4</td>
+                                                    <td>4</td>
+                                                    <td>the location is not in the city, took around 1 hour from Kowlon, my kids like disneyland so much, everything is fine.   but its really crowded and hot in Hong Kong</td>
+                                                </tr>
+                                            </tbody>
+                                            <tfoot>
+                                                <tr>
+                                                    <td colspan="2"></td>
+                                                </tr>
+                                            </tfoot>
+                                        </table></div><figcaption>After: a clean, queryable table</figcaption></figure>
+					</div>
+				</div>
+				<div class="divider"></div>
+				<div class="clean-block reveal wide">
+					<div class="cb-text">
+						<h3><span class="dot">/</span> SQL cleaning query</h3>
+						<div class="code-wrap">
+						<div class="code-bar"><i></i><i></i><i></i><span>SQL</span></div>
+						<pre class="code-typing" data-lang="sql" data-speed="5"><code>CREATE TABLE disneyclean AS
+SELECT
+    rating,
+    CASE WHEN mes = 'missing' THEN NULL
+         ELSE CONVERT(mes, UNSIGNED INT)
+    END AS mes,
+    CASE WHEN año = 'missing' THEN NULL
+         ELSE CONVERT(año, UNSIGNED INT)
+    END AS año,
+    REPLACE(REPLACE(REPLACE(pais_origen,'United States','US'),
+                                     'United Kingdom','UK'),
+                                     'United Arab Emirates','UAE') AS pais_origen,
+    comentario,
+    parque
+FROM (
+    SELECT
+        CONVERT(rating, UNSIGNED INT) AS rating,
+        SUBSTRING_INDEX(a.Fecha,'-', 1)  AS Año,
+        SUBSTRING_INDEX(a.Fecha,'-',-1)  AS Mes,
+        pais_origen,
+        parque,
+        TRIM(comentario) AS Comentario
+    FROM (
+        SELECT
+            SUBSTRING_INDEX(SUBSTRING_INDEX(Information, ', Reviewer_Location', 1),
+                            'Year_Month: ', -1) AS Fecha,
+            SUBSTRING_INDEX(SUBSTRING_INDEX(Information, ', Year_Month', 1),
+                            'Rating: ', -1)      AS Rating,
+            SUBSTRING_INDEX(SUBSTRING_INDEX(Information, ', Review_Text:', 1),
+                            'Reviewer_Location: ', -1) AS pais_origen,
+            SUBSTRING_INDEX(SUBSTRING_INDEX(Information, 'Branch:', 1),
+                            ' Review_Text: ', -1)      AS comentario,
+            SUBSTRING_INDEX(Information, 'Branch:', -1) AS parque
+        FROM disneyrew
+    ) AS a
+) AS aa;</code></pre>
+					</div>
+					</div>
+				</div>
+				<div class="divider"></div>
+				<div class="clean-block reveal" data-vis="strands">
+					<div class="cb-text">
+						<h3><span class="dot">/</span> Additional SQL skills</h3>
+						<p>
+            The cleaning workflow above completes the main Disneyland project.
+            The sections that follow demonstrate other core SQL techniques
+            <em>INNER, LEFT, and FULL&nbsp;JOINs</em> using a separate sample
+            dataset to highlight how relational queries combine information
+            across tables.
+          </p>
+					</div>
+					<div class="cb-vis"></div>
+				</div>
+				<div class="divider"></div>
+				<div class="clean-block reveal wide">
+					<div class="cb-text">
+						<h3><span class="dot">/</span> INNER JOIN</h3>
+						<p>The <strong>INNER JOIN</strong> enriches each employee record with its department name. Only staff whose <code>dept_id</code> exists in <code>departments</code> appear &mdash; a focused view of validly-assigned employees.</p>
+						<div class="tbl-grid">
+							<figure class="tblf"><div class="tbl-wrap"><table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>dept_id</th>
+                      <th>dept_name</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>1</td>
+                      <td>Finance</td>
+                    </tr>
+                    <tr>
+                      <td>2</td>
+                      <td>HR</td>
+                    </tr>
+                    <tr>
+                      <td>3</td>
+                      <td>IT</td>
+                    </tr>
+                    <tr>
+                      <td>4</td>
+                      <td>Sales</td>
+                    </tr>
+                    <tr>
+                      <td>5</td>
+                      <td>R&amp;D</td>
+                    </tr>
+                  </tbody>
+                </table></div><figcaption>departments</figcaption></figure>
+							<figure class="tblf"><div class="tbl-wrap"><table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>emp_id</th>
+                      <th>emp_name</th>
+                      <th>dept_id</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>101</td>
+                      <td>Alice</td>
+                      <td>1</td>
+                    </tr>
+                    <tr>
+                      <td>102</td>
+                      <td>Bob</td>
+                      <td>2</td>
+                    </tr>
+                    <tr>
+                      <td>103</td>
+                      <td>Charlie</td>
+                      <td>3</td>
+                    </tr>
+                    <tr>
+                      <td>104</td>
+                      <td>Diana</td>
+                      <td>7</td>
+                    </tr>
+                    <!-- sin departamento -->
+                    <tr>
+                      <td>105</td>
+                      <td>Ed</td>
+                      <td>5</td>
+                    </tr>
+                  </tbody>
+                </table></div><figcaption>employees</figcaption></figure>
+							<figure class="tblf"><div class="tbl-wrap"><table class="data-table">
+              <thead>
+                <tr>
+                  <th>emp_id</th>
+                  <th>emp_name</th>
+                  <th>dept_name</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>101</td>
+                  <td>Alice</td>
+                  <td>Finance</td>
+                </tr>
+                <tr>
+                  <td>102</td>
+                  <td>Bob</td>
+                  <td>HR</td>
+                </tr>
+                <tr>
+                  <td>103</td>
+                  <td>Charlie</td>
+                  <td>IT</td>
+                </tr>
+                <tr>
+                  <td>105</td>
+                  <td>Ed</td>
+                  <td>R&amp;D</td>
+                </tr>
+              </tbody>
+            </table></div><figcaption>Result</figcaption></figure>
+						</div>
+						<div class="code-wrap">
+						<div class="code-bar"><i></i><i></i><i></i><span>SQL</span></div>
+						<pre class="code-typing" data-lang="sql" data-speed="12"><code>SELECT
+    e.emp_id,
+    e.emp_name,
+    d.dept_name
+FROM employees e
+INNER JOIN departments d
+      ON e.dept_id = d.dept_id;</code></pre>
+					</div>
+					</div>
+				</div>
+				<div class="divider"></div>
+				<div class="clean-block reveal wide">
+					<div class="cb-text">
+						<h3><span class="dot">/</span> LEFT JOIN</h3>
+						<p>
+            A <strong>LEFT&nbsp;JOIN</strong> keeps all rows from the table on
+            the left side (<em>customers</em>) and appends matching data from the
+            right side (<em>orders</em>). Customers without orders still appear
+            in the result, with <code>NULL</code> values for the order columns,
+            revealing gaps such as inactive or new accounts.
+          </p>
+						<div class="tbl-grid">
+							<figure class="tblf"><div class="tbl-wrap"><table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>customer_id</th>
+                      <th>customer_name</th>
+                      <th>country</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>1</td>
+                      <td>Alice&nbsp;Corp</td>
+                      <td>USA</td>
+                    </tr>
+                    <tr>
+                      <td>2</td>
+                      <td>Bravo&nbsp;LLC</td>
+                      <td>Canada</td>
+                    </tr>
+                    <tr>
+                      <td>3</td>
+                      <td>Charlie&nbsp;Ltd</td>
+                      <td>UK</td>
+                    </tr>
+                    <tr>
+                      <td>4</td>
+                      <td>Delta&nbsp;Inc</td>
+                      <td>Germany</td>
+                    </tr>
+                    <tr>
+                      <td>5</td>
+                      <td>Echo&nbsp;Co</td>
+                      <td>Brazil</td>
+                    </tr>
+                  </tbody>
+                </table></div><figcaption>customers</figcaption></figure>
+							<figure class="tblf"><div class="tbl-wrap"><table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>order_id</th>
+                      <th>customer_id</th>
+                      <th>amount_usd</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>101</td>
+                      <td>1</td>
+                      <td>950</td>
+                    </tr>
+                    <tr>
+                      <td>102</td>
+                      <td>2</td>
+                      <td>1200</td>
+                    </tr>
+                    <tr>
+                      <td>103</td>
+                      <td>1</td>
+                      <td>300</td>
+                    </tr>
+                    <tr>
+                      <td>104</td>
+                      <td>6</td>
+                      <td>500</td>
+                    </tr>
+                    <!-- cliente sin registro -->
+                    <tr>
+                      <td>105</td>
+                      <td>3</td>
+                      <td>450</td>
+                    </tr>
+                  </tbody>
+                </table></div><figcaption>orders</figcaption></figure>
+							<figure class="tblf"><div class="tbl-wrap"><table class="data-table">
+              <thead>
+                <tr>
+                  <th>customer_id</th>
+                  <th>customer_name</th>
+                  <th>order_id</th>
+                  <th>amount_usd</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1</td>
+                  <td>Alice&nbsp;Corp</td>
+                  <td>101</td>
+                  <td>950</td>
+                </tr>
+                <tr>
+                  <td>1</td>
+                  <td>Alice&nbsp;Corp</td>
+                  <td>103</td>
+                  <td>300</td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td>Bravo&nbsp;LLC</td>
+                  <td>102</td>
+                  <td>1200</td>
+                </tr>
+                <tr>
+                  <td>3</td>
+                  <td>Charlie&nbsp;Ltd</td>
+                  <td>105</td>
+                  <td>450</td>
+                </tr>
+                <tr>
+                  <td>4</td>
+                  <td>Delta&nbsp;Inc</td>
+                  <td><em>NULL</em></td>
+                  <td><em>NULL</em></td>
+                </tr>
+              </tbody>
+            </table></div><figcaption>Result</figcaption></figure>
+						</div>
+						<div class="code-wrap">
+						<div class="code-bar"><i></i><i></i><i></i><span>SQL</span></div>
+						<pre class="code-typing" data-lang="sql" data-speed="12"><code>SELECT
+    c.customer_id,
+    c.customer_name,
+    o.order_id,
+    o.amount_usd
+FROM   customers c
+LEFT JOIN orders o
+       ON c.customer_id = o.customer_id
+ORDER BY c.customer_id, o.order_id;</code></pre>
+					</div>
+					</div>
+				</div>
+				<div class="divider"></div>
+				<div class="clean-block reveal wide">
+					<div class="cb-text">
+						<h3><span class="dot">/</span> FULL JOIN</h3>
+						<p>
+            In this example a <strong>FULL&nbsp;OUTER&nbsp;JOIN</strong> merges
+            the <code>customers</code> table with
+            <code>orders_full</code>. The result includes in a single view every
+            customer together with their orders, plus customers who have placed
+            no orders and orders whose <code>customer_id</code> is not found in
+            the customer list.
+          </p>
+						<div class="tbl-grid">
+							<figure class="tblf"><div class="tbl-wrap"><table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>customer_id</th>
+                      <th>customer_name</th>
+                      <th>country</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>1</td>
+                      <td>Alice&nbsp;Corp</td>
+                      <td>USA</td>
+                    </tr>
+                    <tr>
+                      <td>2</td>
+                      <td>Bravo&nbsp;LLC</td>
+                      <td>Canada</td>
+                    </tr>
+                    <tr>
+                      <td>3</td>
+                      <td>Charlie&nbsp;Ltd</td>
+                      <td>UK</td>
+                    </tr>
+                    <tr>
+                      <td>4</td>
+                      <td>Delta&nbsp;Inc</td>
+                      <td>Germany</td>
+                    </tr>
+                    <tr>
+                      <td>5</td>
+                      <td>Echo&nbsp;Co</td>
+                      <td>Brazil</td>
+                    </tr>
+                  </tbody>
+                </table></div><figcaption>customers</figcaption></figure>
+							<figure class="tblf"><div class="tbl-wrap"><table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>order_id</th>
+                      <th>customer_id</th>
+                      <th>amount_usd</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>101</td>
+                      <td>1</td>
+                      <td>950</td>
+                    </tr>
+                    <tr>
+                      <td>102</td>
+                      <td>2</td>
+                      <td>1200</td>
+                    </tr>
+                    <tr>
+                      <td>103</td>
+                      <td>1</td>
+                      <td>300</td>
+                    </tr>
+                    <tr>
+                      <td>104</td>
+                      <td>6</td>
+                      <td>500</td>
+                    </tr>
+                    <tr>
+                      <td>105</td>
+                      <td>3</td>
+                      <td>450</td>
+                    </tr>
+                  </tbody>
+                </table></div><figcaption>orders_full</figcaption></figure>
+							<figure class="tblf"><div class="tbl-wrap"><table class="data-table">
+              <thead>
+                <tr>
+                  <th>customer_id</th>
+                  <th>customer_name</th>
+                  <th>order_id</th>
+                  <th>amount_usd</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1</td>
+                  <td>Alice&nbsp;Corp</td>
+                  <td>101</td>
+                  <td>950</td>
+                </tr>
+                <tr>
+                  <td>1</td>
+                  <td>Alice&nbsp;Corp</td>
+                  <td>103</td>
+                  <td>300</td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td>Bravo&nbsp;LLC</td>
+                  <td>102</td>
+                  <td>1200</td>
+                </tr>
+                <tr>
+                  <td>3</td>
+                  <td>Charlie&nbsp;Ltd</td>
+                  <td>105</td>
+                  <td>450</td>
+                </tr>
+                <tr>
+                  <td>4</td>
+                  <td>Delta&nbsp;Inc</td>
+                  <td><em>NULL</em></td>
+                  <td><em>NULL</em></td>
+                </tr>
+                <tr>
+                  <td>5</td>
+                  <td>Echo&nbsp;Co</td>
+                  <td><em>NULL</em></td>
+                  <td><em>NULL</em></td>
+                </tr>
+                <tr>
+                  <td><em>NULL</em></td>
+                  <td><em>NULL</em></td>
+                  <td>104</td>
+                  <td>500</td>
+                </tr>
+              </tbody>
+            </table></div><figcaption>Result</figcaption></figure>
+						</div>
+						<div class="code-wrap">
+						<div class="code-bar"><i></i><i></i><i></i><span>SQL</span></div>
+						<pre class="code-typing" data-lang="sql" data-speed="12"><code>SELECT
+    c.customer_id, c.customer_name,
+    o.order_id,    o.amount_usd
+FROM   customers c
+LEFT  JOIN orders_full o
+       ON c.customer_id = o.customer_id
+UNION
+SELECT
+    c.customer_id, c.customer_name,
+    o.order_id,    o.amount_usd
+FROM   customers c
+RIGHT JOIN orders_full o
+       ON c.customer_id = o.customer_id
+ORDER BY customer_id, order_id;</code></pre>
+					</div>
+					</div>
+				</div>
+				<div class="divider"></div>
+				<div class="clean-block reveal" data-vis="endline">
+					<div class="cb-text">
+						<h3><span class="dot">/</span> Results</h3>
+						<ul class="list">
+							<li>An unstructured review dataset turned into a clean relational schema.</li>
+							<li>Key fields parsed out: rating, date, reviewer location and park.</li>
+							<li>Ready for efficient querying and reporting.</li>
+							<li>JOIN patterns demonstrated on small, readable datasets.</li>
+						</ul>
+					</div>
+					<div class="cb-vis"></div>
+				</div>
+
+				<div class="divider"></div>
+
+				<div class="back-home">
+					<a href="projects.html" class="btn btn-ghost">&larr; Back to projects</a>
+				</div>
+			</div>
+		</section>
+
+	</main>
+
+	<!-- ============ FOOTER ============ -->
+	<footer class="foot">
+		<div class="wrap foot-in">
+			<p>&copy; <span class="js-year">2026</span> Kevin Castillo. All rights reserved.</p>
+			<a class="foot-phone" href="tel:+524431692514">
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 5.5 5.5L16 12l4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 3.5 5.2 2 2 0 0 1 5.5 3z"/></svg>
+				+52 (443) 169 2514
+			</a>
+		</div>
+	</footer>
+
+	<script src="assets/js/transitions.js" defer></script>
+	<script src="assets/js/case.js" defer></script>
+</body>
+</html>
