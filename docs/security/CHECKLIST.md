@@ -23,15 +23,17 @@
       Tableau iframe; denies the rest by default.
 
 ### Phase 3 — Verify & close
-- [x] Local check: wrote a throwaway server that mimics Netlify's `_headers` path
-      matching (exact path + `/*` catch-all) and curl-verified every one of the 7
-      portfolio pages gets the full CSP + universal headers, while `bramvel/` pages
-      (including a nested one) get only the safe universal headers, no CSP.
-      **Not done:** an actual Netlify deploy-preview check (no Netlify CLI installed,
-      didn't install one without asking first) — Kevin should do a final visual check
-      after deploying that PowerBI/Tableau iframes and fonts render correctly in a
-      real browser, since a local mimic can't catch everything a real CSP-enforcing
-      browser would.
+- [x] Local check with a throwaway mimic server first (exact-path + `/*` matching),
+      then **installed Netlify CLI (Kevin approved) and re-verified with the real
+      `netlify dev` engine** — same result confirmed for real: all 7 portfolio pages
+      get the full CSP + universal headers, `bramvel/` (including a nested page) gets
+      only the safe universal headers, no CSP. Also confirmed local assets
+      (`assets/css/*.css`, `assets/js/*.js`) still load fine under `script-src 'self'`.
+      **Still not done:** a real browser visual check on the live Netlify deploy
+      (PowerBI/Tableau iframes actually rendering, devtools console clean of CSP
+      violations) — `netlify dev` proves the headers are correct, not that a real
+      browser is happy with every embed; recommend Kevin do one quick look after
+      deploying.
 - [x] Session notes written below.
 - [x] Commit to git — one commit, clear message.
 
@@ -52,8 +54,7 @@ real regression if missed. Added `connect-src` to cover the Google Fonts `precon
 hints found during re-verification (not in the original inventory, low-stakes but
 cheap to include correctly).
 
-Verified locally via a mimic of Netlify's header-matching rules, not a real Netlify
-deploy — recommend Kevin does one quick visual check after deploying (PowerBI/Tableau
-iframes + fonts render, browser devtools shows no CSP console errors) since that's
-the one thing this session couldn't fully verify without deploying or installing
-tooling.
+Verified with the real Netlify CLI (`netlify dev`), not just a mimic — Kevin approved
+installing it mid-session specifically to close this gap. One thing still not
+verified: a real browser rendering the live deploy (PowerBI/Tableau iframes,
+devtools console) — recommend Kevin does one quick check after deploying.
