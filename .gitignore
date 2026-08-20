@@ -1,1 +1,4 @@
 bramvel/
+
+# Local Netlify folder
+.netlify
