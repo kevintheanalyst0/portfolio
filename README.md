@@ -1,6 +1,6 @@
 # Kevin Castillo — Portfolio
 
-Live site: https://majestic-sunburst-b69ed0.netlify.app
+Live site: https://kevincastilloportfolio.netlify.app
 
 A single-viewport, dashboard-style personal portfolio for a Business Intelligence & Data
 Analytics professional. Built as plain HTML, CSS, and JavaScript — no framework, no build
