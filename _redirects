@@ -1,0 +1,3 @@
+# Internal notes are never served (the whole folder gets published).
+/README.md  /404  404!
+/docs/*  /404  404!
