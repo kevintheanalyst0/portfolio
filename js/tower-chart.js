@@ -7,13 +7,14 @@ window.addEventListener('DOMContentLoaded', () => {
   const budget = months.map(() => 400);
   const base = { textStyle: { fontFamily: 'Inter Tight, Segoe UI, sans-serif', color: ink }, animationDuration: 900 };
 
+  const narrow = document.getElementById('trend').clientWidth < 420;
   const trend = echarts.init(document.getElementById('trend'));
   trend.setOption({
     ...base,
     title: { text: 'Logistics cost per vehicle (€)', textStyle: { fontSize: 14, fontWeight: 600 } },
     tooltip: { trigger: 'axis' },
-    legend: { right: 0, top: 0, textStyle: { color: mute } },
-    grid: { left: 40, right: 12, top: 44, bottom: 28 },
+    legend: narrow ? { left: 0, top: 24, textStyle: { color: mute } } : { right: 0, top: 0, textStyle: { color: mute } },
+    grid: { left: 40, right: 12, top: narrow ? 64 : 44, bottom: 28 },
     xAxis: { type: 'category', data: months, axisLine: { lineStyle: { color: grid } }, axisLabel: { color: mute } },
     yAxis: { type: 'value', min: 340, splitLine: { lineStyle: { color: grid } }, axisLabel: { color: mute } },
     series: [
