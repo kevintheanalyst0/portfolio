@@ -1,6 +1,6 @@
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/+esm';
-import {GLTFLoader} from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js/+esm';
-import {mergeGeometries} from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/utils/BufferGeometryUtils.js/+esm';
+import * as THREE from './vendor/three.module.min.js';
+import {GLTFLoader} from './vendor/GLTFLoader.js';
+import {mergeGeometries} from './vendor/BufferGeometryUtils.js';
 
 const Q=new URLSearchParams(location.search);
 const BG=0xF3EFE7;
