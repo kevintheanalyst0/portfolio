@@ -22,7 +22,6 @@ Built on 2026-12-08 after the audit of the carousel mockup. Goal number one: get
 - Automations are demos on sample data, not client work.
 
 ## Pending
-- The CV still says "5 case studies plus a 27-project platform" and "Morelia, Mexico"; the site is live now, so the CV should catch up.
 - No LinkedIn on the site: Kevin barely uses it (decided 2026-12-09). `cv/Kevin_Castillo_CV.pdf` is the fixed English CV (2026-12-09).
 - Bramvel live demo: the inventory card that read "SKUs Needing Reorder Now: 23,621" now reads "Series Below Reorder Point" with a note that the synthetic snapshot starts low (changed in the Portfolio copy, the static export and `projects/EATP-019/app/static/index.html`; not committed in the Bramvel repo). The real fix is a better starting stock in the generator.
 - Optional: self-host three.js and ECharts instead of the CDN.

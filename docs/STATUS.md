@@ -5,4 +5,5 @@
 - Published by hand with the Netlify CLI from a clean copy (no `.git`, `docs`, `README.md`, `.claude`), not from GitHub. `bramvel/` is gitignored but deployed.
 - Content changes still need the owner's OK.
 - The owner's contact details on the site (e-mail) are intentional: it is his public portfolio. Nothing else personal belongs in this repo.
-- Open: the CV still says "5 case studies plus a 27-project platform" and "Morelia, Mexico"; real fps on the owner's laptop; the owner removes the Factory Costs Power BI embed code.
+- The CV says "3 case studies plus a 27-project analytics platform" (changed 2026-12-09) and keeps "Morelia, Mexico" on purpose. The Factory Costs Power BI report has no real data, so its public embed needs no action.
+- Open: real fps on the owner's laptop.
