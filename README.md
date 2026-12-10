@@ -8,7 +8,7 @@ Plain HTML, CSS and JavaScript, no build step, deployed on Netlify. Replaced the
 Built on 2026-12-08 after the audit of the carousel mockup. Goal number one: get Kevin hired; standing out comes second.
 
 ## Structure
-- `index.html`: one page, eight stops (home, Bramvel, Cost Control Tower, Automations, Toolbox, 8 more, Experience, Contact).
+- `index.html`: one page, eight stops (home, Bramvel, Cost Control Tower, Automations, Toolbox, 7 more, Experience, Contact).
 - `js/boot.js`: picks the mode before anything heavy loads. Phones (under 820 px), reduced motion and no WebGL get the static page: same text, one column, a still of each scene (`img/*.webp`). `?3d` and `?static` force a mode.
 - `js/world.js`: the 3D island. Static scenery is merged into one draw call per material look (806 → about 200 draw calls). Smoke is one instanced mesh and embers and leaves are point clouds. A focus shader washes out the zones that are not on screen.
 - `cases/`: Bramvel, Cost Control Tower (with an ECharts recreation on made-up data, `js/tower-chart.js`) and Automations.
