@@ -1,7 +1,8 @@
-# STATUS — Portfolio (2026-12-06)
+# STATUS — Portfolio (2026-12-09)
 
-- **Live** at https://kevincastilloportfolio.netlify.app (static HTML/CSS/JS on Netlify, no build step). Last change 2026-08-19: Netlify security headers and a CSP scoped to the portfolio pages, the live URL fixed in the README (hardening checklist done; see Notion "Security Hardening").
-- Pages: `index.html` (dashboard-style portfolio), `projects.html` and a page per showcased project (`jobmatch.html`, `sql.html`, `tableau.html`, `weather.html`, `factory-costs-details.html`).
-- **Content is frozen until the portfolio update project starts.** The owner asked (2026-12-06) that the site not be touched yet: it is a complex project that must be planned first (plan: `context-hub/docs/portfolio/PLAN-ACTUALIZACION-2026-12.md`). A small "rebuilt as Rove" note on `jobmatch.html` was added and reverted the same day; renaming the JobMatch case to Rove is part of that plan. The site is published by hand, not from GitHub.
-- The owner's contact details on the site (e-mail, phone) are intentional: it is his public portfolio. Nothing else personal belongs in this repo.
-- Open: the point above. Everything else is done.
+- **Live** at https://kevincastilloportfolio.netlify.app since 2026-12-09: the island portfolio (one page with a 3D island and a static mode for phones, three case pages: Bramvel, Cost Control Tower, Automations). Built in `context-hub/docs/portfolio/maqueta/sitio`, then copied here. Structure and content rules: `README.md`.
+- The old dashboard site (`projects.html`, `jobmatch.html`, `sql.html`, `tableau.html`, `weather.html`, `factory-costs-details.html`) is gone; those URLs redirect (301) to the new pages (`_redirects`). It stays in git history.
+- Published by hand with the Netlify CLI from a clean copy (no `.git`, `docs`, `README.md`, `.claude`), not from GitHub. `bramvel/` is gitignored but deployed.
+- Content changes still need the owner's OK.
+- The owner's contact details on the site (e-mail) are intentional: it is his public portfolio. Nothing else personal belongs in this repo.
+- Open: the CV still says "5 case studies plus a 27-project platform" and "Morelia, Mexico"; real fps on the owner's laptop; the owner removes the Factory Costs Power BI embed code.
