@@ -12,7 +12,7 @@ Built on 2026-12-08 after the audit of the carousel mockup. Goal number one: get
 - `js/boot.js`: picks the mode before anything heavy loads. Phones (under 820 px), reduced motion and no WebGL get the static page: same text, one column, a still of each scene (`img/*.webp`). `?3d` and `?static` force a mode.
 - `js/world.js`: the 3D island. Static scenery is merged into one draw call per material look (806 → about 200 draw calls). Smoke is one instanced mesh and embers and leaves are point clouds. A focus shader washes out the zones that are not on screen.
 - `cases/`: Bramvel, Cost Control Tower (with an ECharts recreation on made-up data, `js/tower-chart.js`) and Automations.
-- `_headers`: CSP without inline scripts (ADR-0001). three.js and ECharts come from cdn.jsdelivr.net at pinned versions.
+- `_headers`: CSP without inline scripts (ADR-0001). three.js 0.170.0 and ECharts 5.5.1 live in `js/vendor/` (since 2026-12-09), so the site loads no outside scripts.
 - `cv/Kevin_Castillo_CV.pdf`: the English CV (fixed 2026-12-09). When the CV changes, copy `D:\Descargas\CV´s\Kevin_Castillo_CV_Data_Analyst.pdf` here.
 
 ## Content rules kept
@@ -24,5 +24,4 @@ Built on 2026-12-08 after the audit of the carousel mockup. Goal number one: get
 ## Pending
 - No LinkedIn on the site: Kevin barely uses it (decided 2026-12-09). `cv/Kevin_Castillo_CV.pdf` is the fixed English CV (2026-12-09).
 - Bramvel live demo: the inventory card that read "SKUs Needing Reorder Now: 23,621" now reads "Series Below Reorder Point" with a note that the synthetic snapshot starts low (changed in the Portfolio copy, the static export and `projects/EATP-019/app/static/index.html`; not committed in the Bramvel repo). The real fix is a better starting stock in the generator.
-- Optional: self-host three.js and ECharts instead of the CDN.
 - Real fps on Kevin's laptop with the tab in front.
