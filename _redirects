@@ -1,4 +1,12 @@
 # Internal notes are never served (the whole folder gets published).
 /README.md  /404  404!
 /docs/*  /404  404!
-/factory-costs-details.html  /projects.html  301
+/CLAUDE.md  /404  404!
+
+# Pages of the old site (replaced 2026-12-09) send visitors to the new one.
+/projects.html               /#bramvel  301
+/factory-costs-details.html  /cases/cost-control-tower.html  301
+/jobmatch.html               /  301
+/sql.html                    /  301
+/tableau.html                /  301
+/weather.html                /  301

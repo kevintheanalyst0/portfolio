@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cost Control Tower · Kevin Castillo</title>
+<meta name="description" content="A logistics cost BI solution for an automotive plant, built solo as a data analytics intern: 30+ tables, 50+ report pages, about 50 users.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/case.css">
+<script defer src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+<script defer src="../js/tower-chart.js"></script>
+</head>
+<body>
+<header class="bar"><a href="../index.html#tower">← Kevin Castillo</a><a class="pill" href="../cv/Kevin_Castillo_CV.pdf" download>CV ↓</a></header>
+<main>
+  <p class="k">Automotive manufacturer · internship</p>
+  <h1>Cost Control Tower</h1>
+  <p class="lead">An automotive plant tracked its logistics costs across many separate files and systems. As a data analytics intern, I built the single BI solution that put all of them in one place, on my own.</p>
+  <div class="meta">
+    <div><b>Role</b><span>Intern, built it solo</span></div>
+    <div><b>When</b><span>Feb – Aug 2023</span></div>
+    <div><b>Users</b><span>About 50</span></div>
+    <div><b>Stack</b><span>Power BI · SQL · SAP</span></div>
+  </div>
+  <img class="hero" src="../img/tower.webp" alt="The Cost Control Tower scene: parts on a line picking up costs, a control tower and a live cost board">
+
+  <section class="cols">
+    <div>
+      <h2>The problem</h2>
+      <p>Logistics costs (freight, packaging, warehousing, line feeding, special transport) lived in different sources. Answering "what does logistics cost us per vehicle, and why did it change?" took manual work every time.</p>
+    </div>
+    <div>
+      <h2>What I built</h2>
+      <p>One Power BI solution fed from SAP and other sources, with SQL, Python and VBA for the data preparation and Power Automate and Power Apps around it. I designed and built every part of it myself: the data model, the code and every report page. The cost teams supplied the source data and used the result.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Results</h2>
+    <div class="stats">
+      <div class="stat"><b>30+</b><span>tables joined into one data model</span></div>
+      <div class="stat"><b>50+</b><span>report pages</span></div>
+      <div class="stat"><b>~50</b><span>people using it</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What it looked like</h2>
+    <div class="chart">
+      <span class="tag">Illustrative recreation · made-up data</span>
+      <div class="g"><div class="c" id="trend" role="img" aria-label="Line chart: logistics cost per vehicle against budget over twelve months, made-up data"></div><div class="c" id="mix" role="img" aria-label="Bar chart: logistics cost by category, made-up data"></div></div>
+    </div>
+    <p class="note">The original report belongs to the employer and is not shown. This is a recreation with invented numbers and generic categories, built to show the kind of view the solution gave.</p>
+  </section>
+
+  <div class="cta"><h2>Want this kind of work on your team?</h2><div><a class="pill solid" href="mailto:castillok54@gmail.com">Email me</a><a class="pill" href="../cv/Kevin_Castillo_CV.pdf" download>Download CV</a></div></div>
+</main>
+</body>
+</html>

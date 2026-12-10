@@ -1,309 +1,101 @@
-<!DOCTYPE HTML>
+<!doctype html>
 <html lang="en">
 <head>
-	<meta charset="utf-8" />
-	<meta name="viewport" content="width=device-width, initial-scale=1" />
-	<title>Kevin Castillo — Business Intelligence &amp; Automation</title>
-	<meta name="description" content="Kevin Castillo — Business Intelligence, process automation and reporting for complex manufacturing operations. Power BI, SQL, Python, SAP and Microsoft Fabric." />
-
-	<meta property="og:type" content="website" />
-	<meta property="og:title" content="Kevin Castillo — Business Intelligence &amp; Automation" />
-	<meta property="og:description" content="BI, process automation and reporting for complex manufacturing operations." />
-	<meta property="og:image" content="images/ai-portfolio-hero.webp" />
-
-	<link rel="icon" href="favicon.svg" type="image/svg+xml" />
-	<link rel="preconnect" href="https://fonts.googleapis.com" />
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
-	<link rel="stylesheet" href="assets/css/transitions.css" />
-	<link rel="stylesheet" href="assets/css/dashboard.css" />
-	<script src="assets/js/analytics.js" defer></script>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kevin Castillo · Data &amp; BI Analyst</title>
+<meta name="description" content="Kevin Castillo, Data & BI Analyst. Dashboards, data models and automations with Power BI, SQL, Python and dbt. Open to remote roles.">
+<meta property="og:title" content="Kevin Castillo · Data & BI Analyst">
+<meta property="og:description" content="Dashboards, data models and automations with Power BI, SQL, Python and dbt. Open to remote roles.">
+<meta property="og:image" content="img/home.webp">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<script type="module" src="js/boot.js"></script>
 </head>
 <body>
+<a class="skip" href="#bramvel">Skip to projects</a>
+<div id="poster" aria-hidden="true"></div>
+<canvas id="world" aria-hidden="true"></canvas>
+<div id="tags" aria-hidden="true"></div>
+<nav aria-label="Main">
+  <a href="#home" class="brand">Kevin Castillo</a>
+  <div><a href="#bramvel">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a><a class="pill" href="cv/Kevin_Castillo_CV.pdf" download>CV ↓</a></div>
+</nav>
+<main>
+  <section id="home" class="on"><div class="copy">
+    <p class="hi"><i></i>Open to remote roles</p>
+    <h1>Kevin Castillo</h1>
+    <p class="lead">Data &amp; BI Analyst. I build the dashboards, data models and automations behind better decisions.</p>
+    <div class="row"><a class="pill solid" href="cv/Kevin_Castillo_CV.pdf" download>Download CV</a><a class="pill" href="mailto:castillok54@gmail.com">Email me</a></div>
+    <p class="go"><span aria-hidden="true">↓</span> Scroll and ride along through my work</p>
+  </div><img class="still" src="img/home.webp" alt="" loading="lazy"></section>
 
-<!-- ==================== Cortina de entrada (solo aquí lleva marca) ==================== -->
-<div class="veil veil--brand" id="veil">
-	<div class="veil-inner">
-		<h2 class="veil-title" aria-label="Kevin Castillo"><span style="--i:0">K</span><span style="--i:1">E</span><span style="--i:2">V</span><span style="--i:3">I</span><span style="--i:4">N</span><span class="sp" aria-hidden="true" style="--i:5">&nbsp;</span><span style="--i:6">C</span><span style="--i:7">A</span><span style="--i:8">S</span><span style="--i:9">T</span><span style="--i:10">I</span><span style="--i:11">L</span><span style="--i:12">L</span><span style="--i:13">O</span></h2>
-		<p class="veil-sub"><i class="veil-dot" aria-hidden="true"></i>Business Intelligence &amp; Automation</p>
-	</div>
-</div>
+  <section id="bramvel"><div class="copy">
+    <p class="k">Analytics platform · personal project</p><h2>Bramvel</h2>
+    <p>A complete data stack for a fictional retailer, built solo on synthetic data: a dbt warehouse, a semantic layer, dashboards, demand forecasting and AI-written executive reports.</p>
+    <div class="stat"><b>27</b><span>projects on one platform</span></div>
+    <a class="pill" href="cases/bramvel.html">Open the case →</a>
+    <p class="tools">dbt · SQL · Python · ECharts</p>
+  </div><img class="still" src="img/bramvel.webp" alt="" loading="lazy"></section>
 
-<!-- ==================== Cortina de marca — Bramvel ==================== -->
-<div class="bveil" id="bveil" aria-hidden="true">
-	<div class="bveil-inner">
-		<img class="bveil-logo" src="images/bramvel-mark.png" alt="" width="145" height="185" />
-		<h2 class="bveil-title">BRAMVEL</h2>
-		<p class="bveil-sub"><i class="bveil-dot" aria-hidden="true"></i>Enterprise Analytics Platform</p>
-	</div>
-</div>
+  <section id="tower"><div class="copy">
+    <p class="k">Automotive manufacturer · internship</p><h2>Cost Control Tower</h2>
+    <p>As a data analytics intern I built the plant's logistics cost BI on my own: every cost source joined into one Power BI model that the cost teams worked from.</p>
+    <div class="stat"><b>50+</b><span>report pages, about 50 users</span></div>
+    <a class="pill" href="cases/cost-control-tower.html">Open the case →</a>
+    <p class="tools">Power BI · DAX · SQL · Python · VBA</p>
+  </div><img class="still" src="img/tower.webp" alt="" loading="lazy"></section>
 
-<div class="shell page-in page-in--brand">
-	<main class="bento">
+  <section id="auto"><div class="copy">
+    <p class="k">Business automation · Cuadra</p><h2>Automations</h2>
+    <p>Working automations for small-business back offices: bank reconciliation, collections reminders, supplier orders, commissions and a weekly report that builds itself.</p>
+    <div class="stat"><b>8</b><span>working demos on sample data, each one tested</span></div>
+    <a class="pill" href="cases/automations.html">Open the case →</a>
+    <p class="tools">Python · JavaScript · Node · Excel</p>
+  </div><img class="still" src="img/auto.webp" alt="" loading="lazy"></section>
 
-		<!-- ==================== FILA 1 ==================== -->
-		<div class="brow brow--1">
+  <section id="tools"><div class="copy">
+    <p class="k">Toolbox</p><h2>What I build with</h2>
+    <div class="tl">
+      <div><b>Power BI · DAX</b><span>Cost Control Tower, planning work</span></div>
+      <div><b>SQL</b><span>Bramvel, Cost Control Tower</span></div>
+      <div><b>Python</b><span>Bramvel, Automations</span></div>
+      <div><b>dbt</b><span>Bramvel</span></div>
+      <div><b>SAP MM</b><span>Material planning</span></div>
+      <div><b>Power Apps · Automate</b><span>Inventory counts, reporting</span></div>
+      <div><b>Excel · VBA</b><span>Planning, Cost Control Tower</span></div>
+      <div><b>ECharts</b><span>Bramvel</span></div>
+    </div>
+  </div><img class="still" src="img/tools.webp" alt="" loading="lazy"></section>
 
-			<section class="card profile" aria-labelledby="intro">
-				<div class="profile-photo">
-					<img src="images/kevin-portrait.webp" alt="Portrait of Kevin Castillo" width="820" height="1003" />
-				</div>
-				<div class="profile-body">
-					<span class="status"><i class="dot" aria-hidden="true"></i>Available for work</span>
-					<h1 id="intro">Turning raw data into decisions that move the business.</h1>
-					<p class="profile-sub">Business Intelligence, automation and reporting built inside complex manufacturing operations.</p>
-					<a class="linkcta" href="projects.html">
-						View my work
-						<span class="arrowbtn" aria-hidden="true">
-							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
-						</span>
-					</a>
-				</div>
-			</section>
+  <section id="more"><div class="copy">
+    <p class="k">Beyond these three</p><h2>And 8 more</h2>
+    <p>Personal systems I built and still run: a finance app, home automation, a game planner, a PDF-to-audiobook tool and more. Point at the pins.</p>
+    <ul class="others"><li>Context Hub</li><li>Lumet</li><li>Brennel</li><li>Toby</li><li>Estela</li><li>Pulse</li><li>MiroFish</li><li>Home server</li></ul>
+  </div><img class="still" src="img/more.webp" alt="" loading="lazy"></section>
 
-			<section class="card stats" aria-label="Key numbers">
-				<div class="stat">
-					<span class="stat-ico" aria-hidden="true">
-						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="19" height="13" rx="2.5"/><path d="M8.5 7V5.5A2 2 0 0 1 10.5 3.5h3a2 2 0 0 1 2 2V7"/><path d="M2.5 12.5h19"/></svg>
-					</span>
-					<div class="stat-n">4+</div>
-					<div class="stat-l">Years Experience</div>
-				</div>
-				<div class="stat">
-					<span class="stat-ico" aria-hidden="true">
-						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 20v-1.6a3.6 3.6 0 0 0-3.6-3.6H6.1A3.6 3.6 0 0 0 2.5 18.4V20"/><circle cx="9" cy="7.6" r="3.4"/><path d="M21.5 20v-1.6a3.6 3.6 0 0 0-2.7-3.48"/><path d="M16.2 4.32a3.4 3.4 0 0 1 0 6.56"/></svg>
-					</span>
-					<div class="stat-n">50+</div>
-					<div class="stat-l">Users Supported</div>
-				</div>
-				<div class="stat">
-					<span class="stat-ico" aria-hidden="true">
-						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13.2 2.5L4.2 13.4a.6.6 0 0 0 .46.98H11l-.9 7.12 9-10.9a.6.6 0 0 0-.46-.98H12.3z"/></svg>
-					</span>
-					<div class="stat-n">200+</div>
-					<div class="stat-l">Hours Automated</div>
-				</div>
-			</section>
+  <section id="experience"><div class="copy wide">
+    <p class="k">Experience</p><h2>Where I've done it</h2>
+    <ol class="xp">
+      <li><b>Data &amp; BI Analyst</b><span>Independent projects</span><time>Feb 2025 – now</time></li>
+      <li><b>Data &amp; Systems Analyst</b><span>Audi México · Process planner, SAP MM key user</span><time>Jan – Feb 2025</time></li>
+      <li><b>Material Planning Data Analyst</b><span>Audi México · Material review from hours to minutes; inventory app used by 11 planners</span><time>Aug 2023 – Jan 2025</time></li>
+      <li><b>Data Analytics Intern</b><span>Audi México · Built the logistics cost BI on my own</span><time>Feb – Aug 2023</time></li>
+      <li><b>Data Analyst</b><span>TecNM · Project data for 4 departments</span><time>Aug 2022 – Feb 2023</time></li>
+    </ol>
+    <p class="edu"><b>B.Eng. Industrial Engineering</b>, data analysis &amp; process optimization · TecNM, 2018–2023 · English B2, Spanish native</p>
+  </div><img class="still" src="img/experience.webp" alt="" loading="lazy"></section>
 
-		</div>
-
-		<!-- ==================== FILA 2 ==================== -->
-		<div class="brow brow--2">
-
-			<section class="card featured" aria-labelledby="feat">
-				<div class="featured-copy">
-					<span class="eyebrow">Featured Project</span>
-					<h2 id="feat">Bramvel Retail Group Enterprise Platform</h2>
-					<p>An enterprise analytics platform of 27 projects for a fictional omnichannel retailer — 412 stores across 6 countries. Warehouse, semantic layer, seven BI domains, forecasting and AI decision support, all under one portal.</p>
-					<a class="linkcta" id="bramvelLink" href="bramvel/index.html">
-						Enter Platform
-						<span class="arrowbtn" aria-hidden="true">
-							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
-						</span>
-					</a>
-				</div>
-				<div class="featured-shot" aria-hidden="true">
-					<img src="images/bramvel-platform.webp" alt="" width="1500" height="1030" loading="lazy" decoding="async" />
-				</div>
-			</section>
-
-			<div class="stack">
-
-				<section class="card tools" aria-labelledby="tools-t">
-					<h2 class="card-t" id="tools-t">Tools I Use</h2>
-
-					<div class="marquee">
-						<div class="mq-track mq-right">
-							<span class="tool" title="Power BI"><svg viewBox="0 0 64 64"><rect x="9" y="34" width="10" height="23" rx="2.4" fill="#C99A18"/><rect x="22" y="25" width="10" height="32" rx="2.4" fill="#E8B818"/><rect x="35" y="16" width="10" height="41" rx="2.4" fill="#F2C811"/><rect x="48" y="7" width="8" height="50" rx="2.4" fill="#FFE07A"/></svg></span>
-							<span class="tool" title="SQL"><svg viewBox="0 0 64 64"><ellipse cx="32" cy="14" rx="23" ry="8" fill="#2C7BE5"/><path d="M9 14v36c0 4.4 10.3 8 23 8s23-3.6 23-8V14c0 4.4-10.3 8-23 8S9 18.4 9 14z" fill="#7BB0F5"/><ellipse cx="32" cy="14" rx="23" ry="8" fill="#2C7BE5"/><path d="M9 31c0 4.4 10.3 8 23 8s23-3.6 23-8" stroke="#2C7BE5" stroke-width="3.4" fill="none"/></svg></span>
-							<span class="tool" title="Python"><svg viewBox="0 0 64 64"><path d="M31 5c-6 0-11 2-11 7v7h12v2H16c-5 0-9 4-9 11s4 11 9 11h5v-8c0-5 4-9 9-9h12c4 0 8-3 8-8V12c0-5-5-7-11-7h-8z" fill="#3B78A8"/><circle cx="24" cy="13" r="2.6" fill="#fff"/><path d="M33 59c6 0 11-2 11-7v-7H32v-2h16c5 0 9-4 9-11s-4-11-9-11h-5v8c0 5-4 9-9 9H22c-4 0-8 3-8 8v13c0 5 5 7 11 7h8z" fill="#F0C33C"/><circle cx="40" cy="51" r="2.6" fill="#fff"/></svg></span>
-							<span class="tool" title="Excel"><svg viewBox="0 0 64 64"><path d="M26 8h27a4 4 0 0 1 4 4v40a4 4 0 0 1-4 4H26z" fill="#1D7145"/><path d="M26 8h27a4 4 0 0 1 4 4v8H26z" fill="#33A06F"/><path d="M26 20h31v13H26z" fill="#2A8B5C"/><path d="M26 33h31v13H26z" fill="#23784E"/><rect x="4" y="12" width="26" height="40" rx="4" fill="#12522F"/><path d="M11.5 21.5l11 21M22.5 21.5l-11 21" stroke="#fff" stroke-width="4.2" stroke-linecap="round"/></svg></span>
-							<span class="tool" title="Tableau"><svg viewBox="0 0 64 64"><rect x="30.1" y="21" width="3.8" height="22" fill="#E8762D"/><rect x="21" y="30.1" width="22" height="3.8" fill="#E8762D"/><rect x="13.5" y="7.1" width="3" height="18.8" fill="#F2A03D"/><rect x="5.6" y="15" width="18.8" height="3" fill="#F2A03D"/><rect x="47" y="7.1" width="3" height="18.8" fill="#5E8FA8"/><rect x="39.1" y="15" width="18.8" height="3" fill="#5E8FA8"/><rect x="30.9" y="1" width="2.1" height="11.7" fill="#76A9B4"/><rect x="25.8" y="5.5" width="12.4" height="2.1" fill="#76A9B4"/><rect x="5" y="25.8" width="2.1" height="12.4" fill="#76A9B4"/><rect x="0.6" y="30.9" width="11.6" height="2.1" fill="#76A9B4"/><rect x="56.4" y="25.8" width="2.3" height="12.4" fill="#5F6CAF"/><rect x="51.3" y="30.9" width="11.7" height="2.3" fill="#5F6CAF"/><rect x="13.5" y="38.1" width="3" height="18.8" fill="#C72E29"/><rect x="5.6" y="46" width="18.8" height="3" fill="#C72E29"/><rect x="47" y="38.1" width="3" height="18.8" fill="#1F4E79"/><rect x="39.1" y="46" width="18.8" height="3" fill="#1F4E79"/><rect x="30.9" y="51.3" width="2.1" height="11.7" fill="#5F6CAF"/><rect x="25.8" y="56.5" width="12.4" height="2.1" fill="#5F6CAF"/></svg></span>
-							<span class="tool" title="Power Automate"><svg viewBox="0 0 64 64"><path d="M8 5h27a3 3 0 0 1 2.3 1.1L58 30.9a2 2 0 0 1 0 2.2L37.3 57.9A3 3 0 0 1 35 59H8a2 2 0 0 1-1.6-3.2L26.5 32 6.4 8.2A2 2 0 0 1 8 5z" fill="#2B7CF0"/><path d="M8 5h27a3 3 0 0 1 2.3 1.1L26.5 32 6.4 8.2A2 2 0 0 1 8 5z" fill="#1B44C8"/><path d="M44.8 15.2L58 30.9a2 2 0 0 1 0 2.2L37.3 57.9A3 3 0 0 1 35 59h-8.6l24.2-28.6z" fill="#68B0F7"/></svg></span>
-							<span class="tool" title="Power Apps"><svg viewBox="0 0 64 64"><path d="M24.5 4.8a5.5 5.5 0 0 1 7.8 0l18.4 18.4a5.5 5.5 0 0 1 0 7.8L32.3 49.4a5.5 5.5 0 0 1-7.8 0L6.1 31a5.5 5.5 0 0 1 0-7.8z" fill="#7C2B84"/><path d="M33.6 12.9a5.5 5.5 0 0 1 7.8 0l16.5 16.5a5.5 5.5 0 0 1 0 7.8L41.4 53.7a5.5 5.5 0 0 1-7.8 0l-9.1-9.1 15.7-15.7-16.6-16z" fill="#D479C8"/></svg></span>
-						</div>
-					</div>
-
-					<div class="marquee">
-						<div class="mq-track mq-left">
-							<span class="tool" title="SAP"><svg viewBox="0 0 64 64"><path d="M3 14h58L48 50H3z" fill="#0A6ED1"/><text x="31" y="38" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="17" font-weight="700" fill="#fff" letter-spacing="1">SAP</text></svg></span>
-							<span class="tool" title="Microsoft Fabric"><svg viewBox="0 0 64 64"><path d="M22 6h34a2 2 0 0 1 1.9 2.6l-4.6 14A3 3 0 0 1 50.5 25H16a2 2 0 0 1-1.9-2.6l4.6-14A3 3 0 0 1 22 6z" fill="#4FD0B8"/><path d="M17 28h27a2 2 0 0 1 1.9 2.6l-3.8 11.6A3 3 0 0 1 39.2 44H12a2 2 0 0 1-1.9-2.6l3.8-11.6A3 3 0 0 1 17 28z" fill="#2FA396"/><path d="M19.4 6h9.1L15.6 57.4A3 3 0 0 1 12.7 60H8.5a3 3 0 0 1-2.9-3.7z" fill="#146B67"/></svg></span>
-							<span class="tool" title="PostgreSQL"><svg viewBox="0 0 64 64"><path d="M44 9.5C36.5 6.8 24.8 6.6 19 10.4c-6.6 4.3-9.6 11.6-9.8 20.2-.2 8.6 2.2 17.2 5.4 22.1 1.7 2.6 4.4 2.4 5.8.2l2.8-4.4c1.2-1.9 3.4-2.8 5.6-2.4 3.4.6 7 .4 9.8-1 4.7-2.3 7.1-8 8.7-14.9 1.6-7.2 1.4-17.5-3.3-20.7z" fill="#336791"/><path d="M23.5 21.5c-1.6 5.6-1.7 11.8-.4 17.4M32.8 20.8c-.3 6.2.2 12 1.6 17M40.6 22.4c1 5.1.7 10-.8 14.2" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none" opacity=".85"/><circle cx="24.6" cy="16.4" r="1.8" fill="#fff"/><path d="M27.5 47.5c1.2 2.6 1.2 5.4.2 8" stroke="#336791" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg></span>
-							<span class="tool" title="DuckDB"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="#1F1F22"/><path d="M20 32a11 11 0 0 1 22 0 11 11 0 0 1-22 0z" fill="#FFF000"/><path d="M40 28.5h15a1.6 1.6 0 0 1 0 6.4H40z" fill="#FFF000"/></svg></span>
-							<span class="tool" title="dbt"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="#FF694A"/><path d="M22.5 22.5l19 19M41.5 22.5l-19 19" stroke="#fff" stroke-width="5.6" stroke-linecap="round"/></svg></span>
-							<span class="tool" title="Docker"><svg viewBox="0 0 64 64"><g fill="#2496ED"><rect x="14" y="30" width="8" height="7.5" rx="1"/><rect x="23.5" y="30" width="8" height="7.5" rx="1"/><rect x="33" y="30" width="8" height="7.5" rx="1"/><rect x="23.5" y="21.5" width="8" height="7.5" rx="1"/><rect x="33" y="21.5" width="8" height="7.5" rx="1"/><rect x="33" y="13" width="8" height="7.5" rx="1"/></g><path d="M58 31c-2.2-1.5-6.4-2-9 -.9-.5-3.6-2.6-6.2-5.4-8l-1.7 2.8c1.9 1.7 3.2 4.4 2.6 7.4H6c-.6 5.6.9 11.8 4.9 15.8 3.9 3.8 9.6 5.4 17 5.4 15.5 0 27.2-7 30.9-19.9z" fill="#2496ED"/></svg></span>
-							<span class="tool" title="FastAPI"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="#059486"/><path d="M34.5 11L18 35.5h11.5L28 53l17-25H33z" fill="#fff"/></svg></span>
-						</div>
-					</div>
-				</section>
-
-				<section class="card impact" aria-labelledby="impact-t">
-					<h2 class="sr-only" id="impact-t">Impact highlights</h2>
-					<div class="marquee marquee--tall">
-						<div class="mq-track mq-left mq-slow">
-							<article class="imp">
-								<span class="imp-n">Hours → minutes</span>
-								<p>Automated visibility and risk monitoring.</p>
-								<span class="imp-src">Audi México · Planning</span>
-							</article>
-							<article class="imp">
-								<span class="imp-n">50 users</span>
-								<p>One ecosystem for logistics cost reporting.</p>
-								<span class="imp-src">Audi México · Logistics cost BI</span>
-							</article>
-							<article class="imp">
-								<span class="imp-n">11 planners</span>
-								<p>Manual counts replaced by a Power Apps tool.</p>
-								<span class="imp-src">Audi México · Material Count</span>
-							</article>
-							<article class="imp">
-								<span class="imp-n">27 projects</span>
-								<p>Enterprise analytics platform shipped end to end.</p>
-								<span class="imp-src">Bramvel Retail Group</span>
-							</article>
-						</div>
-					</div>
-				</section>
-
-			</div>
-
-			<section class="card exp" aria-labelledby="exp-t">
-				<h2 class="card-t" id="exp-t">Working Experience</h2>
-				<ol class="tl">
-					<li class="tl-i">
-						<span class="tl-logo" aria-hidden="true">
-							<svg viewBox="0 0 64 64"><g fill="none" stroke="#111114" stroke-width="2.6"><rect x="14" y="14" width="36" height="36" rx="9"/><path d="M24 40V30M32 40V24M40 40V34"/></g></svg>
-						</span>
-						<div class="tl-body">
-							<h3>Data &amp; BI Analyst</h3>
-							<span class="tl-co">Independent projects</span>
-							<span class="tl-dt">Feb 2025 — Present</span>
-						</div>
-						<span class="tl-pill">Now</span>
-					</li>
-					<li class="tl-i">
-						<span class="tl-logo" aria-hidden="true">
-							<svg viewBox="0 0 64 64"><g fill="none" stroke="#111114" stroke-width="2.6"><circle cx="14" cy="32" r="8.6"/><circle cx="26" cy="32" r="8.6"/><circle cx="38" cy="32" r="8.6"/><circle cx="50" cy="32" r="8.6"/></g></svg>
-						</span>
-						<div class="tl-body">
-							<h3>Data &amp; Systems Analyst</h3>
-							<span class="tl-co">Audi México</span>
-							<span class="tl-dt">Jan — Feb 2025</span>
-						</div>
-						<span class="tl-pill">2 mo</span>
-					</li>
-					<li class="tl-i">
-						<span class="tl-logo" aria-hidden="true">
-							<svg viewBox="0 0 64 64"><g fill="none" stroke="#111114" stroke-width="2.6"><circle cx="14" cy="32" r="8.6"/><circle cx="26" cy="32" r="8.6"/><circle cx="38" cy="32" r="8.6"/><circle cx="50" cy="32" r="8.6"/></g></svg>
-						</span>
-						<div class="tl-body">
-							<h3>Material Planner Specialist</h3>
-							<span class="tl-co">Audi México</span>
-							<span class="tl-dt">Aug 2023 — Jan 2025</span>
-						</div>
-						<span class="tl-pill">1+ yr</span>
-					</li>
-					<li class="tl-i">
-						<span class="tl-logo" aria-hidden="true">
-							<svg viewBox="0 0 64 64"><g fill="none" stroke="#111114" stroke-width="2.6"><circle cx="14" cy="32" r="8.6"/><circle cx="26" cy="32" r="8.6"/><circle cx="38" cy="32" r="8.6"/><circle cx="50" cy="32" r="8.6"/></g></svg>
-						</span>
-						<div class="tl-body">
-							<h3>Data Analytics Intern</h3>
-							<span class="tl-co">Audi México</span>
-							<span class="tl-dt">Feb — Aug 2023</span>
-						</div>
-						<span class="tl-pill">6 mo</span>
-					</li>
-				</ol>
-			</section>
-
-		</div>
-
-		<!-- ==================== FILA 3 ==================== -->
-		<div class="brow brow--3">
-
-			<section class="card do" aria-labelledby="do-t">
-				<h2 class="card-t" id="do-t">What I Do</h2>
-				<ul class="do-list">
-					<li class="do-i">
-						<span class="do-ico" aria-hidden="true">
-							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20.5h16"/><rect x="4.5" y="11.5" width="3.6" height="6.5"/><rect x="10.2" y="7.5" width="3.6" height="10.5"/><rect x="15.9" y="3.8" width="3.6" height="14.2"/></svg>
-						</span>
-						<div>
-							<b>Business Intelligence</b>
-							<span>Models, KPIs and dashboards</span>
-						</div>
-					</li>
-					<li class="do-i">
-						<span class="do-ico" aria-hidden="true">
-							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16"/><path d="M4 12h16"/><path d="M4 17.5h16"/><circle cx="15.5" cy="6.5" r="2.5" fill="var(--card-2)"/><circle cx="8.5" cy="12" r="2.5" fill="var(--card-2)"/><circle cx="15.5" cy="17.5" r="2.5" fill="var(--card-2)"/></svg>
-						</span>
-						<div>
-							<b>Process Automation</b>
-							<span>Python, VBA, Power Platform</span>
-						</div>
-					</li>
-					<li class="do-i">
-						<span class="do-ico" aria-hidden="true">
-							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7.5" ry="3"/><path d="M4.5 5.5v13c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3v-13"/><path d="M4.5 12c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3"/></svg>
-						</span>
-						<div>
-							<b>Data Engineering</b>
-							<span>Pipelines from SAP and SQL</span>
-						</div>
-					</li>
-				</ul>
-			</section>
-
-			<section class="card edu" aria-labelledby="edu-t">
-				<div class="edu-art" aria-hidden="true">
-					<svg viewBox="0 0 200 200">
-						<ellipse cx="100" cy="180" rx="60" ry="11" fill="#111114" opacity=".09"/>
-						<path d="M38 138v15c0 9.4 27.8 17 62 17s62-7.6 62-17v-15z" fill="#131317"/>
-						<ellipse cx="100" cy="138" rx="62" ry="17" fill="#33343d"/>
-						<path d="M38 103v15c0 9.4 27.8 17 62 17s62-7.6 62-17v-15z" fill="#131317"/>
-						<ellipse cx="100" cy="103" rx="62" ry="17" fill="#3f404a"/>
-						<path d="M38 68v15c0 9.4 27.8 17 62 17s62-7.6 62-17V68z" fill="#131317"/>
-						<ellipse cx="100" cy="68" rx="62" ry="17" fill="#4c4d58"/>
-						<path d="M52 62c8.5-6 26-9.8 47-9.8" stroke="#fff" stroke-width="3.4" stroke-linecap="round" fill="none" opacity=".28"/>
-					</svg>
-				</div>
-				<div class="edu-body">
-					<span class="eyebrow">Education</span>
-					<h2 id="edu-t">Industrial Engineering</h2>
-					<p>TecNM &middot; 2018 — 2023</p>
-					<ul class="chips">
-						<li>Data Analysis</li>
-						<li>Process Optimization</li>
-						<li>English B2</li>
-					</ul>
-				</div>
-			</section>
-
-			<section class="card reach" aria-labelledby="reach-t">
-				<span class="eyebrow">Reach Out to Me</span>
-				<h2 id="reach-t">Have a Project in Mind?</h2>
-				<a class="btn-big" href="mailto:castillok54@gmail.com">Get in Touch</a>
-			</section>
-
-			<nav class="socials" aria-label="Contact">
-				<a href="mailto:castillok54@gmail.com" aria-label="Email Kevin Castillo" title="castillok54@gmail.com">
-					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M3.2 7.2l8.8 6.2 8.8-6.2"/></svg>
-				</a>
-				<a href="tel:+524431692514" aria-label="Call Kevin Castillo" title="+52 443 169 2514">
-					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 5.5 5.5L16 12l4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 3.5 5.2 2 2 0 0 1 5.5 3z"/></svg>
-				</a>
-				<a href="https://github.com/kevintheanalyst0" target="_blank" rel="noopener" aria-label="GitHub profile" title="GitHub">
-					<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.8a10.2 10.2 0 0 0-3.23 19.88c.51.1.7-.22.7-.49l-.01-1.9c-2.6.5-3.28-.63-3.5-1.21-.12-.31-.64-1.26-1.1-1.52-.37-.2-.9-.69-.01-.7.83-.02 1.42.76 1.62 1.08.95 1.6 2.47 1.14 3.08.87.09-.68.37-1.14.67-1.4-2.3-.26-4.72-1.15-4.72-5.11 0-1.13.4-2.06 1.06-2.79-.1-.26-.46-1.32.1-2.75 0 0 .87-.27 2.85 1.06a9.6 9.6 0 0 1 5.18 0c1.98-1.34 2.85-1.06 2.85-1.06.57 1.43.21 2.49.1 2.75.67.73 1.06 1.65 1.06 2.79 0 3.97-2.42 4.85-4.72 5.1.37.33.7.95.7 1.93l-.01 2.86c0 .27.19.6.7.49A10.2 10.2 0 0 0 12 1.8z"/></svg>
-				</a>
-			</nav>
-
-		</div>
-
-	</main>
-</div>
-
-	<script src="assets/js/transitions.js" defer></script>
-	<script src="assets/js/dashboard.js" defer></script>
+  <section id="contact"><div class="copy">
+    <h2>Let's talk.</h2>
+    <p class="lead">Open to remote roles</p>
+    <div class="row"><a class="pill solid" href="mailto:castillok54@gmail.com">Email</a><a class="pill" href="https://github.com/kevintheanalyst0" rel="noopener">GitHub</a><a class="pill" href="cv/Kevin_Castillo_CV.pdf" download>Download CV</a></div>
+  </div></section>
+</main>
+<div id="loading">Building the island…</div>
 </body>
 </html>
