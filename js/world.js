@@ -1,6 +1,11 @@
 import * as THREE from './vendor/three.module.min.js';
 import {GLTFLoader} from './vendor/GLTFLoader.js';
 import {mergeGeometries} from './vendor/BufferGeometryUtils.js';
+THREE.Cache.enabled=true;  // one download per URL: every model points at the same colormap.png
+// Start every model download at once, before anything waits on them. They used to arrive one by one
+// (each `await place(...)` waited for its own file), which made the island take ~10 s to appear.
+const MODELS='hex/grass,hex/water,hex/water-rocks,hex/sand,hex/sand-rocks,hex/stone,hex/grass-forest,hex/stone-hill,hex/dirt,hex/stone-rocks,hex/stone-mountain,hex/dirt-lumber,hex/building-wizard-tower,hex/building-castle,hex/building-tower,city/building-skyscraper-a,city/building-skyscraper-b,city/building-skyscraper-c,city/building-skyscraper-d,city/building-skyscraper-e,city/building-a,city/building-c,city/building-f,city/building-h,factory/hopper-high-round,factory/machine,factory/crane,factory/conveyor-long,factory/box-small,factory/robot-arm-a,factory/robot-arm-b,factory/cog-a,factory/cog-b,factory/machine-fortified,hex/building-port,hex/unit-mansion,hex/unit-house,hex/unit-tower,hex/building-house,hex/unit-mill,hex/building-market,hex/building-farm,hex/unit-ship,hex/unit-ship-large,hex/unit-tree'.split(',');
+{const fl=new THREE.FileLoader().setResponseType('arraybuffer');MODELS.forEach(m=>fl.load(`models/${m}.glb`,()=>{},undefined,()=>{}));}
 
 const Q=new URLSearchParams(location.search);
 const BG=0xF3EFE7;
@@ -49,10 +54,11 @@ const MAPS={};
 const purple=h=>h.h>.62&&h.h<.9&&h.s>.06;
 async function makeMaps(){
   // factory kit purple -> petrol blue
-  MAPS.factory=await recolor('models/factory/Textures/colormap.png',(c,h)=>{if(h.h>.6&&h.h<.84&&h.s>.12){c.setHSL(.54,Math.min(1,h.s*1.05),Math.min(.92,h.l*1.12));return true}});
+  const [f,t,b]=await Promise.all([recolor('models/factory/Textures/colormap.png',(c,h)=>{if(h.h>.6&&h.h<.84&&h.s>.12){c.setHSL(.54,Math.min(1,h.s*1.05),Math.min(.92,h.l*1.12));return true}}),
   // hex kit: no purple anywhere. Terrain rocks -> warm stone; building roofs -> terracotta
-  MAPS.terrain=await recolor('models/hex/Textures/colormap.png',(c,h)=>{if(purple(h)){c.setHSL(.08,.09,Math.min(.86,h.l*1.08));return true}if(h.h>.03&&h.h<.13&&h.s>.35&&h.l>.45){c.setHSL(h.h+.015,h.s*.62,Math.min(.88,h.l*1.07));return true}});
-  MAPS.build=await recolor('models/hex/Textures/colormap.png',(c,h)=>{if(purple(h)){if(h.s>.3)c.setHSL(.025,.58,Math.min(.62,h.l*1.05));else c.setHSL(.08,.09,Math.min(.86,h.l*1.08));return true}});
+  recolor('models/hex/Textures/colormap.png',(c,h)=>{if(purple(h)){c.setHSL(.08,.09,Math.min(.86,h.l*1.08));return true}if(h.h>.03&&h.h<.13&&h.s>.35&&h.l>.45){c.setHSL(h.h+.015,h.s*.62,Math.min(.88,h.l*1.07));return true}}),
+  recolor('models/hex/Textures/colormap.png',(c,h)=>{if(purple(h)){if(h.s>.3)c.setHSL(.025,.58,Math.min(.62,h.l*1.05));else c.setHSL(.08,.09,Math.min(.86,h.l*1.08));return true}})]);
+  MAPS.factory=f;MAPS.terrain=t;MAPS.build=b;
 }
 const isBuilding=n=>/^(unit-(?!tree)|building-)/.test(n);
 function load(kit,name){
