@@ -1,27 +1,30 @@
 # Kevin Castillo — Portfolio
 
-Live site: https://kevincastilloportfolio.netlify.app
+**Live:** [kevincastilloportfolio.netlify.app](https://kevincastilloportfolio.netlify.app)
 
-Plain HTML, CSS and JavaScript, no build step, deployed on Netlify. Replaced the old dashboard site on 2026-12-09; the old pages redirect to the new ones (`_redirects`) and stay in git history.
-`bramvel/` is the live Bramvel demo: gitignored here (its source is https://github.com/kevintheanalyst0/bramvel) but deployed with the site.
+The portfolio of a Data & BI Analyst, built as a small 3D island you ride through with your scroll wheel. Each stop is one piece of work:
 
-Built on 2026-12-08 after the audit of the carousel mockup. Goal number one: get Kevin hired; standing out comes second.
+- **[Bramvel](https://kevincastilloportfolio.netlify.app/cases/bramvel.html)**: a 27-project analytics platform for a fictional retailer, built solo on synthetic data ([source](https://github.com/kevintheanalyst0/bramvel), [live demo](https://kevincastilloportfolio.netlify.app/bramvel/)).
+- **[Cost Control Tower](https://kevincastilloportfolio.netlify.app/cases/cost-control-tower.html)**: the logistics cost BI I built on my own as a data analytics intern at an automotive plant, shown as a recreation on made-up data.
+- **[Automations](https://kevincastilloportfolio.netlify.app/cases/automations.html)**: eight tested back-office automations for small businesses, on sample data.
 
-## Structure
-- `index.html`: one page, eight stops (home, Bramvel, Cost Control Tower, Automations, Toolbox, 7 more, Experience, Contact).
-- `js/boot.js`: picks the mode before anything heavy loads. Phones (under 820 px), reduced motion and no WebGL get the static page: same text, one column, a still of each scene (`img/*.webp`). `?3d` and `?static` force a mode.
-- `js/world.js`: the 3D island. Static scenery is merged into one draw call per material look (806 → about 200 draw calls). Smoke is one instanced mesh and embers and leaves are point clouds. A focus shader washes out the zones that are not on screen.
-- `cases/`: Bramvel, Cost Control Tower (with an ECharts recreation on made-up data, `js/tower-chart.js`) and Automations.
-- `_headers`: CSP without inline scripts (ADR-0001). three.js 0.170.0 and ECharts 5.5.1 live in `js/vendor/` (since 2026-12-09), so the site loads no outside scripts.
-- `cv/Kevin_Castillo_CV.pdf`: the English CV (fixed 2026-12-09). When the CV changes, copy `D:\Descargas\CV´s\Kevin_Castillo_CV_Data_Analyst.pdf` here.
+## How it's built
 
-## Content rules kept
-- Cost Control Tower: built solo during the internship (the cost teams supplied data and used it; nobody else built any part). Audi appears only in the experience list.
-- No Rove. No "shop floor".
-- Bramvel says fictional retailer and synthetic data.
-- Automations are demos on sample data, not client work.
+- Plain HTML, CSS and JavaScript. No framework and no build step; deployed on Netlify.
+- **3D island:** three.js with low-poly glTF models. Static scenery is merged into one draw call per material (from about 800 draw calls down to about 200), smoke is a single instanced mesh, and a small shader fades out the parts of the island that are not on screen.
+- **Phones and reduced motion:** a static version with the same content and a still image of each scene, so the site stays fast and readable without WebGL.
+- **Security:** a Content Security Policy with no inline scripts ([ADR 0001](docs/adr/0001-csp-strategy-static-sites.md)). three.js and ECharts are served from the site itself.
 
-## Pending
-- No LinkedIn on the site: Kevin barely uses it (decided 2026-12-09). `cv/Kevin_Castillo_CV.pdf` is the fixed English CV (2026-12-09).
-- Bramvel live demo: the inventory card that read "SKUs Needing Reorder Now: 23,621" now reads "Series Below Reorder Point" with a note that the synthetic snapshot starts low (changed in the Portfolio copy, the static export and `projects/EATP-019/app/static/index.html`; not committed in the Bramvel repo). The real fix is a better starting stock in the generator.
-- Real fps on Kevin's laptop with the tab in front.
+## Layout
+
+| Path | What it holds |
+|---|---|
+| `index.html`, `js/boot.js`, `js/world.js` | The home page and the island |
+| `cases/` | The three case studies |
+| `js/tower-chart.js` | The Cost Control Tower chart (ECharts, invented numbers) |
+| `models/`, `tex/` | 3D models and textures |
+| `docs/` | Security notes and decisions |
+
+## Contact
+
+castillok54@gmail.com
