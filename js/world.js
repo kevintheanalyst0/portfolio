@@ -110,7 +110,7 @@ const DIST={bramvel:[-5,0],tower:[0,-5],auto:[5,-5],tools:[5,0]};
 const ZONE_POS={...DIST,village:[0,5],ruins:[-5,5]};
 const zoneOf=(q,r)=>{const p=hexPos(q,r);let best='ruins',bd=9;for(const [k,[a,b]] of Object.entries(ZONE_POS)){const c=hexPos(a,b);const d=Math.abs(Math.atan2(p.x*c.z-p.z*c.x,p.x*c.x+p.z*c.z));if(d<bd){bd=d;best=k}}return best};
 const OTHERS=[['Context Hub','shared memory for my AIs','unit-mansion'],['Lumet','personal finance','unit-house'],['Brennel','game planner','unit-tower'],['Toby','smart home','building-house'],
-  ['Estela','PDF to audiobook','unit-mill'],['Pulse','usage meter','building-market'],['MiroFish','idea simulator','building-watermill'],['Home server','self-hosted services','building-farm']];
+  ['Estela','PDF to audiobook','unit-mill'],['Pulse','usage meter','building-market'],['Home server','self-hosted services','building-farm']];
 const animated=[],belts=[],rising=[],ships=[],clouds=[],pins=[],docs=[],walkers=[];let COSTS=[];
 const DGROUPS=[];const RAD={};let RR=5;  // district distance from centre; ring road radius
 const nearAny=(q,r,k=1)=>Object.values(DIST).some(([a,b])=>ring(q-a,r-b)<=k);
