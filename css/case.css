@@ -44,3 +44,9 @@ ul.list li a.code{float:right;margin-left:12px;font-size:14px;font-weight:600;co
 ul.list li a.code:hover{border-color:var(--ink)}
 p.shared{margin-top:14px;font-size:15px;color:var(--mute)}
 p.shared a{color:var(--ink)}
+/* the hero is a real capture of the work: shown whole, never cropped, and it opens the live version */
+.shotlink{display:block;text-decoration:none;color:inherit}
+.hero.shot{aspect-ratio:auto;height:auto;max-height:none;object-fit:contain;background:#fff;border:1px solid #E6E0D4}
+.shotlink span{display:inline-block;margin-top:10px;font-size:14px;font-weight:600;color:#1F7A8C}
+.shotlink:hover span{text-decoration:underline}
+section.first{margin-top:8px}

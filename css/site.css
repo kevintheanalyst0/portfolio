@@ -107,3 +107,6 @@ body.static .pinhint{display:none}
 .mnote{display:none}
 body.static #home .go{display:none}
 body.static .mnote{display:block;margin-top:16px;font-size:14px;line-height:1.45;color:var(--mute)}
+/* static mode: the three projects show a real capture of the work, whole and uncropped */
+body.static .still.work{aspect-ratio:auto;height:auto;object-fit:contain;background:#fff;border:1px solid #E6E0D4}
+.stillpic{display:contents}

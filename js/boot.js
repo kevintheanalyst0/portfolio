@@ -1,6 +1,6 @@
 // Decides between the 3D island and the static page before anything heavy loads.
 // Phones, people who ask for reduced motion, and browsers without WebGL get the static page:
-// the same text, one column, with a short clip of the island. ?3d and ?static force either mode.
+// the same text in one column, with a real capture of each project instead of the island. ?3d and ?static force either mode.
 const Q = new URLSearchParams(location.search);
 const hasGL = (() => {
   try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); }
@@ -14,15 +14,6 @@ function goStatic() {
   body.classList.remove('loading');
   body.classList.add('static');
   document.querySelectorAll('section').forEach(s => s.classList.add('on'));
-  // Each clip downloads when it comes near the screen and plays only while visible.
-  // People who ask for reduced motion keep the still frame.
-  if (calm) return;
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    const v = e.target;
-    if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); }
-    else v.pause();
-  }), { rootMargin: '200px 0px' });
-  document.querySelectorAll('video.still').forEach(v => io.observe(v));
 }
 window.__goStatic = goStatic;
 
