@@ -16,3 +16,17 @@
 
 /cases/*
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-ancestors 'none'; object-src 'none'; base-uri 'self'
+
+# Heavy files that rarely change: browsers keep them a day and reuse them for a week while checking for a new copy,
+# so a second visit does not ask the server again for each one. (Netlify's default makes every visit re-check every file.)
+/models/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/js/vendor/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/img/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/tex/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

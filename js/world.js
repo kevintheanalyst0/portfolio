@@ -2,10 +2,18 @@ import * as THREE from './vendor/three.module.min.js';
 import {GLTFLoader} from './vendor/GLTFLoader.js';
 import {mergeGeometries} from './vendor/BufferGeometryUtils.js';
 THREE.Cache.enabled=true;  // one download per URL: every model points at the same colormap.png
-// Start every model download at once, before anything waits on them. They used to arrive one by one
-// (each `await place(...)` waited for its own file), which made the island take ~10 s to appear.
-const MODELS='hex/grass,hex/water,hex/water-rocks,hex/sand,hex/sand-rocks,hex/stone,hex/grass-forest,hex/stone-hill,hex/dirt,hex/stone-rocks,hex/stone-mountain,hex/dirt-lumber,hex/building-wizard-tower,hex/building-castle,hex/building-tower,city/building-skyscraper-a,city/building-skyscraper-b,city/building-skyscraper-c,city/building-skyscraper-d,city/building-skyscraper-e,city/building-a,city/building-c,city/building-f,city/building-h,factory/hopper-high-round,factory/machine,factory/crane,factory/conveyor-long,factory/box-small,factory/robot-arm-a,factory/robot-arm-b,factory/cog-a,factory/cog-b,factory/machine-fortified,hex/building-port,hex/unit-mansion,hex/unit-house,hex/unit-tower,hex/building-house,hex/unit-mill,hex/building-market,hex/building-farm,hex/unit-ship,hex/unit-ship-large,hex/unit-tree'.split(',');
-{const fl=new THREE.FileLoader().setResponseType('arraybuffer');MODELS.forEach(m=>fl.load(`models/${m}.glb`,()=>{},undefined,()=>{}));}
+// All models arrive in one gzip file (tools/pack_models.py): 0.35 MB in one request instead of 2.1 MB in 45.
+// boot.js starts the download before three.js has even loaded; here it is unpacked into three.js's cache,
+// so every GLTFLoader call below is answered from memory. If anything fails, models load one by one as before.
+const pack=window.__pack??fetch('models/island.pack').then(r=>{if(!r.ok)throw new Error('pack '+r.status);return r.arrayBuffer()});
+async function unpack(){
+  const gz=await pack;
+  const buf=await new Response(new Blob([gz]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+  const n=new DataView(buf).getUint32(0,true),idx=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,4,n)));
+  for(const [name,[o,l]] of Object.entries(idx))THREE.Cache.add(`models/${name}`,buf.slice(4+n+o,4+n+o+l));
+  return Object.keys(idx);
+}
+const loadBar=p=>window.__progress?.(p);
 
 const Q=new URLSearchParams(location.search);
 const BG=0xF3EFE7;
@@ -230,7 +238,9 @@ function decorate(ZT){
 
 let ZT;
 async function build(){
-  await makeMaps();
+  const [,packed]=await Promise.all([makeMaps(),unpack().catch(e=>console.warn('model pack failed, loading one by one',e))]);loadBar(.9);
+  // read every model now, side by side; the steps below then find each one ready instead of reading it in turn
+  for(const f of packed??[]){const [kit,name]=f.replace(/\.glb$/,'').split('/');load(kit,name)}
   const g0=await load('hex','grass');const s=size(g0);W=s.x;D=s.z;TOP=s.y;POINTY=s.z>=s.x;RR=6.8*W;
   const spots=pickSpots(OTHERS.length);const spotSet=new Set(spots.map(p=>p.join()));
   const jobs=[],cliffs=[];ZT={bramvel:[],tower:[],auto:[],tools:[],village:[],ruins:[]};
@@ -259,7 +269,7 @@ async function build(){
     jobs.push(load('hex',n).then(m=>{const t=m.clone(true);t.userData.tile=true;if(tint)tinted(t,tint);t.position.copy(p);if(wet&&d>=8){t.position.y=-TOP*.35}world.add(t)}));
     if(tree&&n.startsWith('grass')&&d<=6&&Math.abs(Math.hypot(p.x,p.z)-RR)>.7*W)jobs.push(place('hex','unit-tree',{x:p.x+.15,z:p.z-.1,h:W*.55,y:TOP+p.y}));
   }
-  await Promise.all(jobs);
+  await Promise.all(jobs);loadBar(.95);
   {const geo=new THREE.CylinderGeometry(W/Math.sqrt(3)*1.0,W/Math.sqrt(3)*1.0,1,6,1);geo.translate(0,.5,0);
    const CC={bramvel:0xD9E0E6,tower:0x96918B,auto:0x4E4440,tools:0xB89E7E,village:0xE4D2AA,ruins:0xBDB2A2};
    const im=new THREE.InstancedMesh(geo,M(0xFFFFFF,{roughness:.9,flatShading:true}),cliffs.length);const mm=new THREE.Matrix4(),cc=new THREE.Color();
@@ -520,5 +530,9 @@ function finish(){
   FOCUS.uRmin.value=2.6*W;
   scene.traverse(o=>{if(o.material)(Array.isArray(o.material)?o.material:[o.material]).forEach(focusPatch)});
 }
-build().then(()=>{finish();makeStops();document.getElementById('loading').classList.add('done');document.body.classList.add('ready');frame()})
-  .catch(e=>{console.error(e);document.getElementById('loading').classList.add('done');window.__goStatic?.()});
+build().then(async()=>{if(document.body.classList.contains('static'))return;  // boot.js gave up waiting
+  finish();makeStops();
+  // prepare the GPU programs off the main thread, so the first frame does not freeze the page for most of a second
+  await renderer.compileAsync(scene,camera).catch(()=>{});
+  loadBar(1);document.body.classList.add('ready');frame()})
+  .catch(e=>{console.error(e);window.__goStatic?.()});

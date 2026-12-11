@@ -11,8 +11,8 @@ The portfolio of a Data & BI Analyst, built as a small 3D island you ride throug
 ## How it's built
 
 - Plain HTML, CSS and JavaScript. No framework and no build step; deployed on Netlify.
-- **3D island:** three.js with low-poly glTF models. Static scenery is merged into one draw call per material (from about 800 draw calls down to about 200), smoke is a single instanced mesh, and a small shader fades out the parts of the island that are not on screen.
-- **Phones and reduced motion:** a static version with the same content and a still image of each scene, so the site stays fast and readable without WebGL.
+- **3D island:** three.js with low-poly glTF models. Static scenery is merged into one draw call per material (from about 800 draw calls down to about 200), smoke is a single instanced mesh, and a small shader fades out the parts of the island that are not on screen. All 45 models ship as one gzip pack (2.1 MB down to 0.35 MB, one request), downloaded in parallel with three.js behind a loading screen with real progress.
+- **Phones and reduced motion:** a static version with the same content and a short silent loop of each scene (about 140 KB each, loaded only when it scrolls into view), so the site stays fast and readable without WebGL.
 - **Security:** a Content Security Policy with no inline scripts ([ADR 0001](docs/adr/0001-csp-strategy-static-sites.md)). three.js and ECharts are served from the site itself.
 
 ## Layout
@@ -22,7 +22,8 @@ The portfolio of a Data & BI Analyst, built as a small 3D island you ride throug
 | `index.html`, `js/boot.js`, `js/world.js` | The home page and the island |
 | `cases/` | The three case studies |
 | `js/tower-chart.js` | The Cost Control Tower chart (ECharts, invented numbers) |
-| `models/`, `tex/` | 3D models and textures |
+| `models/`, `tex/` | 3D models and textures. `models/island.pack` is built from the .glb files by `tools/pack_models.py`: run it after changing any model |
+| `clips/` | The scene loops for phones (recorded from the island) |
 | `docs/` | Security notes and decisions |
 
 ## Contact

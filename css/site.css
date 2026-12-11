@@ -69,8 +69,15 @@ h2{font-size:76px;font-weight:600;letter-spacing:-.045em;line-height:.95;margin:
 .tag.show{opacity:1;pointer-events:auto;cursor:default}
 .tag small{display:none;font-weight:500;color:var(--mute);margin-left:6px}
 .tag:hover small{display:inline}
-#loading{position:fixed;z-index:9;right:20px;bottom:18px;font-size:13px;font-weight:600;color:var(--mute);background:#fff;border-radius:99px;padding:8px 14px;box-shadow:0 2px 12px rgba(40,30,20,.12);transition:opacity .6s}
-#loading.done,body.static #loading{opacity:0;pointer-events:none}
+/* loading screen: only in 3D mode, until the island is built (boot.js adds .loading, world.js adds .ready) */
+#loader{position:fixed;inset:0;z-index:30;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:var(--bg);transition:opacity .6s,visibility .6s}
+body.loading #loader{display:flex}
+body.ready #loader{opacity:0;visibility:hidden}
+body.loading:not(.ready){overflow:hidden}
+#loader b{font-size:22px;font-weight:600;letter-spacing:-.01em}
+#loader .track{width:180px;height:3px;border-radius:3px;background:#E2DBCD;overflow:hidden}
+#loader i{display:block;height:100%;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .35s ease-out}
+#loader small{font-size:13px;color:var(--mute)}
 
 /* ---- static mode: phones, reduced motion, or no WebGL. Same content, one column, a still of each scene ---- */
 body.static canvas#world,body.static #poster,body.static #tags{display:none}
@@ -96,3 +103,7 @@ body.static .xp time{grid-column:1;grid-row:auto;margin-top:2px}
 @media (max-width:420px){nav div a[href="#experience"]{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 body.static .pinhint{display:none}
+/* static mode: each scene is a short silent loop of the island instead of a photo; the note explains what it is */
+.mnote{display:none}
+body.static #home .go{display:none}
+body.static .mnote{display:block;margin-top:16px;font-size:14px;line-height:1.45;color:var(--mute)}
